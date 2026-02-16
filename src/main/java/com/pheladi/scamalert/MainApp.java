@@ -41,8 +41,11 @@ public class MainApp {
                 case 4:
                     service.viewTrendingScams();
                     break;
-
                 case 5:
+                    service.checkLocation(scanner);
+                    break;
+
+                case 6:
                     System.out.println("Goodbye!");
                     System.exit(0);
                     break;
@@ -53,3 +56,4 @@ public class MainApp {
         }
     }
 }
+

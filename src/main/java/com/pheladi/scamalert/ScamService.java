@@ -109,5 +109,33 @@ public class ScamService {
             );
         }
     }
+    // Check scams by location
+    public void checkLocation(Scanner scanner) {
+
+        if (scams.isEmpty()) {
+            System.out.println("No scam data available.");
+            return;
+        }
+
+        System.out.print("Enter your current location: ");
+        String userLocation = scanner.nextLine().toLowerCase();
+
+        int count = 0;
+
+        for (Scam scam : scams) {
+
+            if (scam.getLocation().toLowerCase().contains(userLocation)) {
+                count++;
+            }
+        }
+
+        if (count > 0) {
+            System.out.println("⚠️ WARNING: " + count +
+                    " scams reported in this area!");
+        } else {
+            System.out.println("No scams reported in this location.");
+        }
+    }
+
 }
 
