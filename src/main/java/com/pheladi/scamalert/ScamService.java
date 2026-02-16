@@ -136,6 +136,34 @@ public class ScamService {
             System.out.println("No scams reported in this location.");
         }
     }
+    // Simple link safety checker
+    public void checkLink(Scanner scanner) {
+        System.out.print("Enter URL to check: ");
+        String url = scanner.nextLine().toLowerCase();
 
+        // List of known scam links (you can expand later)
+        List<String> riskyLinks = List.of(
+                "bit.ly",
+                "tinyurl.com",
+                "free-money",
+                "scam-site",
+                "phishing"
+        );
+
+        boolean isRisky = false;
+
+        for (String risky : riskyLinks) {
+            if (url.contains(risky)) {
+                isRisky = true;
+                break;
+            }
+        }
+
+        if (isRisky) {
+            System.out.println("⚠️ WARNING: This link is risky! Do NOT click.");
+        } else {
+            System.out.println("✅ This link looks safe (according to our database).");
+        }
+    }
 }
 

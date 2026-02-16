@@ -17,8 +17,12 @@ public class MainApp {
             System.out.println("2. View All Scams");
             System.out.println("3. Search Scam");
             System.out.println("4. View Trending Scams");
-            System.out.println("5. Exit");
+            System.out.println("5. Check Location Safety");
+            System.out.println("6. Check a URL for Safety");
+            System.out.println("7. Exit");
             System.out.print("Choose option: ");
+
+
 
             int choice = scanner.nextInt();
             scanner.nextLine(); // clear buffer
@@ -44,16 +48,20 @@ public class MainApp {
                 case 5:
                     service.checkLocation(scanner);
                     break;
-
                 case 6:
+                    service.checkLink(scanner);
+                    break;
+                case 7:
                     System.out.println("Goodbye!");
                     System.exit(0);
                     break;
 
-                default:
-                    System.out.println("Invalid option.");
+                    default:
+                    System.out.println("Invalid option. Try again");
             }
         }
     }
+
+
 }
 
