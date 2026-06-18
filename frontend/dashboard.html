@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body onload="showLocationAlert();loadStats();loadFeed()">
+
+<div class="container">
+
+    <div class="logo">
+
+        <h1>SCAM ALERT</h1>
+
+        <p>AI Community Safety Platform</p>
+
+    </div>
+
+    <div id="warning"></div>
+
+    <div class="stats">
+
+        <div class="stat-box">
+            <h3 id="totalScams">0</h3>
+            <p>Reports</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>HIGH</h3>
+            <p>Risk Level</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>LIVE</h3>
+            <p>Monitoring</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Safety Tips</h2>
+
+        <div class="tips">
+
+            <p>⚠ Never share OTP codes</p>
+
+            <p>⚠ Avoid suspicious links</p>
+
+            <p>⚠ Verify unknown numbers</p>
+
+        </div>
+
+    </div>
+
+    <div
+            class="big-report-btn"
+            onclick="location.href='report.html'">
+
+        REPORT
+    </div>
+
+    <button
+            class="menu-btn"
+            onclick="location.href='trending.html'">
+
+        📈 Trending Scams
+    </button>
+
+    <button
+            class="menu-btn"
+            onclick="location.href='latest.html'">
+
+        📰 Latest Reports
+    </button>
+
+    <button
+            class="menu-btn"
+            onclick="location.href='verify.html'">
+
+        🔒 Verify Link
+    </button>
+
+    <button
+            class="menu-btn"
+            onclick="location.href='profile.html'">
+
+        👤 User Profile
+    </button>
+
+
+
+    <div class="card hotline">
+
+        <h2>Emergency Hotline</h2>
+
+        <h1>10111</h1>
+
+        <p>Report cybercrime immediately</p>
+
+    </div>
+
+</div>
+
+<div class="bottom-nav">
+
+    <a href="dashboard.html">🏠<br>Home</a>
+
+    <a href="report.html">🚨<br>Report</a>
+
+    <a href="trending.html">📈<br>Trending</a>
+
+    <a href="verify.html">🔒<br>Verify</a>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

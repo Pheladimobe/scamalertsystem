@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Scam</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Report Scam</h2>
+
+        <input type="text" id="title" placeholder="Scam Title">
+
+        <textarea id="description" placeholder="Description"></textarea>
+
+        <input type="text" id="location" placeholder="Location">
+
+        <input type="text" id="phone" placeholder="Scammer Phone Number">
+
+        <input type="email" id="email" placeholder="Scammer Email">
+
+        <select id="category">
+            <option>Scam Category</option>
+            <option>Banking Fraud</option>
+            <option>Phone Theft</option>
+            <option>Online Scam</option>
+            <option>Phishing</option>
+            <option>Identity Theft</option>
+        </select>
+
+        <button onclick="reportScam()">
+            SUBMIT REPORT
+        </button>
+
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
