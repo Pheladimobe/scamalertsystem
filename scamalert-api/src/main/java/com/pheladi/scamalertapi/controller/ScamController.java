@@ -1,36 +1,38 @@
 package com.pheladi.scamalertapi.controller;
 
-import com.pheladi.scamalertapi.model.Scam;
+import com.pheladi.scamalertapi.dto.ScamRequest;
+import com.pheladi.scamalertapi.dto.ScamResponse;
 import com.pheladi.scamalertapi.service.ScamService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import java.util.List;
 
 @RestController
-
-@CrossOrigin("*")
-
 @RequestMapping("/api/scams")
-
+@CrossOrigin("*")
 public class ScamController {
 
-    @Autowired
+    private final ScamService service;
 
-    private ScamService service;
+    public ScamController(ScamService service) {
+        this.service = service;
+    }
 
     @PostMapping
-
-    public Scam reportScam(
-            @RequestBody Scam scam
-    ){
-
-        return service.saveScam(scam);
+    public ResponseEntity<ScamResponse> report(@Valid @RequestBody ScamRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.report(request));
     }
 
     @GetMapping
-
-    public List<Scam> getScams(){
-
-        return service.getAllScams();
+    public List<ScamResponse> list() {
+        return service.findAll();
     }
 }
